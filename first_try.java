@@ -1,0 +1,206 @@
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import java.awt.Color;
+import javax.swing.JPanel;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.SwingConstants;
+import javax.swing.Timer;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.awt.Canvas;
+import javax.swing.JLabel;
+import javax.swing.JButton;
+
+public class first_try {
+
+	private JFrame frame;
+	int ball_x = 337;
+	int pad = 301;
+	int speed= 20;
+	int ball_y = 208;
+	int speed_x = 3;
+	int speed_y = 3;
+	int score =0;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					first_try window = new first_try();
+					window.frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the application.
+	 */
+	public first_try() {
+		initialize();
+	}
+
+	/**
+	 * Initialize the contents of the frame.
+	 */
+	private void initialize() {
+		frame = new JFrame();
+		frame.getContentPane().setForeground(new Color(0, 0, 0));
+		frame.getContentPane().setBackground(new Color(0, 0, 0));
+		frame.getContentPane().setLayout(null);
+		
+		JPanel panel = new JPanel();
+		panel.setBackground(new Color(240, 240, 240));
+		panel.setBounds(20, 21, 799, 455);
+		frame.getContentPane().add(panel);
+		panel.setLayout(null);
+		
+		JLabel lblNewLabel = new JLabel("BALL");
+		lblNewLabel.setFont(new Font("Arial", Font.PLAIN, 43));
+		lblNewLabel.setBounds(337, 208, 106, 41);
+		panel.add(lblNewLabel);
+		
+		Canvas canvas = new Canvas();
+		canvas.setBounds(425, 12, 0, 0);
+		panel.add(canvas);
+		
+		JLabel lblNewLabel_1 = new JLabel("----------------------------");
+		lblNewLabel_1.setFont(new Font("Arial", Font.PLAIN, 22));
+		lblNewLabel_1.setBounds(301, 388, 196, 20);
+		panel.add(lblNewLabel_1);
+		
+		JLabel lblNewLabel_2 = new JLabel("SCORE : ");
+		lblNewLabel_2.setFont(new Font("Arial", Font.PLAIN, 17));
+		lblNewLabel_2.setBounds(10, 12, 72, 20);
+		panel.add(lblNewLabel_2);
+		
+		JButton btnNewButton = new JButton("START GAME");
+		btnNewButton.setFont(new Font("Arial", Font.PLAIN, 64));
+		btnNewButton.setBounds(142, 179, 480, 85);
+		panel.add(btnNewButton);
+		
+		JLabel lblNewLabel_2_1 = new JLabel("0");
+		lblNewLabel_2_1.setFont(new Font("Arial", Font.PLAIN, 17));
+		lblNewLabel_2_1.setBounds(95, 12, 18, 20);
+		panel.add(lblNewLabel_2_1);
+		frame.setBackground(new Color(0, 0, 0));
+		frame.setBounds(100, 100, 858, 566);
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
+		
+		JMenuBar menuBar = new JMenuBar();
+		menuBar.setBorderPainted(false);
+		menuBar.setForeground(new Color(0, 0, 0));
+		menuBar.setBackground(new Color(255, 255, 255));
+		frame.setJMenuBar(menuBar);
+		
+		JMenuItem mntmNewMenuItem = new JMenuItem("Info");
+		mntmNewMenuItem.setFont(new Font("Arial", Font.PLAIN, 16));
+		mntmNewMenuItem.setHorizontalAlignment(SwingConstants.CENTER);
+		mntmNewMenuItem.setBackground(new Color(255, 255, 255));
+		menuBar.add(mntmNewMenuItem);
+		
+		
+		
+		
+		
+		mntmNewMenuItem.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(null, "This is Ty's first ever game!");
+				
+			}
+		});
+		
+		lblNewLabel_2.hide();
+		lblNewLabel.hide();
+		lblNewLabel_1.hide();
+		lblNewLabel_2_1.hide();
+		
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				lblNewLabel_1.show();
+				lblNewLabel_2.show();
+				btnNewButton.hide();
+				lblNewLabel.show();
+				lblNewLabel_2_1.show();
+				lblNewLabel_1.setFocusable(true);
+				lblNewLabel_1.requestFocusInWindow();
+				//countdown?
+				
+				Timer timer = new Timer(15, new ActionListener(){
+					public void actionPerformed(ActionEvent e) {
+						ball_x+= speed_x;
+						ball_y+= speed_y;
+						
+						lblNewLabel.setLocation(ball_x, ball_y);
+						
+						if(ball_x >=693|| ball_x <= 0) {
+							speed_x = -speed_x;
+						}if(ball_y>=414|| ball_y<= 0) {
+							speed_y = -speed_y;
+						}if(lblNewLabel.getBounds().intersects(lblNewLabel_1.getBounds()) && speed_y >0) {
+							speed_y = -speed_y;
+							score += 5;
+							if(score%15 == 0) {
+								speed_x +=1;
+								speed_y +=1;
+							}
+							lblNewLabel_2_1.setText("" + score);
+						}if(ball_y >= 414) {
+							((Timer) e.getSource()).stop();
+							
+							JOptionPane.showMessageDialog(null, "GAME OVER!");
+						}
+					}
+				});
+				
+				timer.start();
+				
+			}
+		});
+		
+		lblNewLabel_1.addKeyListener( new KeyListener() {
+			public void keyPressed(KeyEvent e) {
+				
+				int key = e.getKeyCode();
+				
+				if(key == KeyEvent.VK_LEFT) {
+					pad -=speed;
+				}
+				if(key == KeyEvent.VK_RIGHT) {
+					pad +=speed;
+					}
+				lblNewLabel_1.setLocation(pad, 388);
+			}
+
+			@Override
+			public void keyTyped(KeyEvent e) {
+				// TODO Auto-generated method stub
+			
+			}
+
+			@Override
+			public void keyReleased(KeyEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+		});
+		
+		
+		
+	}
+}
